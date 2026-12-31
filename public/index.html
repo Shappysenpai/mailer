@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levi Crypto | Bulk Mail Dashboard</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #0f0f10;
+      --surface-2: #17171a;
+      --border: #26262a;
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.14);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 15, 16, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      object-fit: cover;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-pill.warn {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 28px 60px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-value.green { color: var(--green); }
+    .stat-value.red { color: var(--danger); }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .panel-body {
+      padding: 20px;
+    }
+
+    .section-divider {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--green);
+      margin: 18px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-divider:first-child {
+      margin-top: 0;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--green);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .upload-btn {
+      font-size: 11px;
+      color: var(--green);
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .upload-btn:hover { text-decoration: underline; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--green);
+      color: #050505;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: filter 0.15s;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .preview-frame {
+      background: #e5e7eb;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .history-panel {
+      margin-top: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge.ok { background: var(--green-dim); color: var(--green); }
+    .badge.err { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+    .toast.ok { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.3); }
+    .toast.err { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div style="display:flex;align-items:center;gap:10px;">
+      <div id="apiStatus" class="status-pill">Checking Resend API...</div>
+      <button id="logoutBtn" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">
+        Logout
+      </button>
+    </div>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="headerLogo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqa1C389i-jPzYQYQoe5XVUIPizL7O3n-Bai4ucnnt2g&s=10" alt="Brand Logo" />
+      <span id="headerTitle">Levi Crypto &bull; Mail Command</span>
+    </div>
+    <div id="apiStatus" class="status-pill">Checking Resend API...</div>
+  </header>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Campaigns</div>
+        <div class="stat-value" id="statCampaigns">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Emails Sent</div>
+        <div class="stat-value green" id="statSent">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Failed Deliveries</div>
+        <div class="stat-value red" id="statFailed">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Queued Recipients</div>
+        <div class="stat-value" id="statQueued">0</div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- Full Template Editor & Composer -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>Full Template Editor &amp; Broadcast</span>
+        </div>
+        <div class="panel-body">
+          <div class="section-divider">Sender Details</div>
+          <div class="row-2">
+            <div class="field">
+              <label>From Sender</label>
+              <input type="text" id="fromInput" placeholder="Levi Crypto <hello@supportmails.xyz>" />
+            </div>
+            <div class="field">
+              <label>Reply-To</label>
+              <input type="email" id="replyToInput" placeholder="hello@supportmails.xyz" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Email Subject</label>
+            <input type="text" id="subjectInput" value="Important Update from Levi Crypto" />
+          </div>
+
+          <div class="section-divider">Header &amp; Branding</div>
+          <div class="field">
+            <label>Brand / Channel Name</label>
+            <input type="text" id="brandNameInput" value="Levi Crypto" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Avatar / Logo URL</label>
+              <input type="url" id="logoUrlInput" value="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqa1C389i-jPzYQYQoe5XVUIPizL7O3n-Bai4ucnnt2g&s=10" />
+            </div>
+            <div class="field">
+              <label>Banner Background URL</label>
+              <input type="url" id="bannerUrlInput" value="https://yt3.googleusercontent.com/o46PCWxoqUqhjfCjGR4MdMk0aYNg2i022TSC7iuBP-5ycdax3IhDkvD-hhUzv7nZ_gzmWf0f=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" />
+            </div>
+          </div>
+
+          <div class="section-divider">Email Body Content</div>
+          <div class="field">
+            <label>Greeting Line (leave blank to hide)</label>
+            <input type="text" id="greetingInput" value="Hi there," />
+          </div>
+          <div class="field">
+            <label>Intro Paragraph (leave blank to hide)</label>
+            <textarea id="introInput" rows="2">Thank you so much for being a subscriber and for supporting Levi Crypto—I truly appreciate it!</textarea>
+          </div>
+          <div class="field">
+            <label>Main Message (blank line = new paragraph)</label>
+            <textarea id="messageInput" rows="5" placeholder="Write your main message here...">hello</textarea>
+          </div>
+          <div class="field">
+            <label>Closing Notice (leave blank to hide)</label>
+            <textarea id="closingInput" rows="2">For any questions, inquiries, or updates, always reply directly to this email so you know you are speaking with me.</textarea>
+          </div>
+
+          <div class="section-divider">Footer</div>
+          <div class="row-2">
+            <div class="field">
+              <label>Footer Logo URL (blank to hide)</label>
+              <input type="url" id="footerLogoUrlInput" value="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM0v0CpCgxrtqtXgR_0A81sIr128_6uOgIKRotWNk5eA&s=10" />
+            </div>
+            <div class="field">
+              <label>Footer Text</label>
+              <input type="text" id="footerTextInput" value="Official Notice • Levi Crypto on YouTube" />
+            </div>
+          </div>
+
+          <div class="section-divider">Recipients</div>
+          <div class="field">
+            <label>
+              <span>Emails (comma or newline separated)</span>
+              <span class="upload-btn">
+                <input type="file" id="csvUpload" accept=".csv,.txt" style="display:none;" />
+                <span onclick="document.getElementById('csvUpload').click()">Upload CSV / TXT</span>
+              </span>
+            </label>
+            <textarea id="recipientsInput" rows="4" placeholder="user1@example.com&#10;user2@example.com"></textarea>
+          </div>
+
+          <button class="btn-primary" id="sendBtn">Send Bulk Email</button>
+          <div id="toast" class="toast"></div>
+        </div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="panel" style="position: sticky; top: 82px;">
+        <div class="panel-header">
+          <span>Live Template Preview</span>
+          <span style="font-size:12px;color:var(--green);">Auto-Synced</span>
+        </div>
+        <div class="panel-body">
+          <div class="preview-frame" id="previewContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaign History -->
+    <div class="panel history-panel">
+      <div class="panel-header">
+        <span>Campaign &amp; Delivery Log</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Total</th>
+            <th>Sent</th>
+            <th>Failed</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr>
+            <td colspan="5" style="color:var(--muted);text-align:center;padding:24px;">
+              No broadcasts sent yet in this session.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const els = {
+      headerLogo: document.getElementById('headerLogo'),
+      headerTitle: document.getElementById('headerTitle'),
+      apiStatus: document.getElementById('apiStatus'),
+      fromInput: document.getElementById('fromInput'),
+      replyToInput: document.getElementById('replyToInput'),
+      subjectInput: document.getElementById('subjectInput'),
+      brandNameInput: document.getElementById('brandNameInput'),
+      logoUrlInput: document.getElementById('logoUrlInput'),
+      bannerUrlInput: document.getElementById('bannerUrlInput'),
+      greetingInput: document.getElementById('greetingInput'),
+      introInput: document.getElementById('introInput'),
+      messageInput: document.getElementById('messageInput'),
+      closingInput: document.getElementById('closingInput'),
+      footerLogoUrlInput: document.getElementById('footerLogoUrlInput'),
+      footerTextInput: document.getElementById('footerTextInput'),
+      recipientsInput: document.getElementById('recipientsInput'),
+      csvUpload: document.getElementById('csvUpload'),
+      sendBtn: document.getElementById('sendBtn'),
+      previewContainer: document.getElementById('previewContainer'),
+      historyBody: document.getElementById('historyBody'),
+      toast: document.getElementById('toast'),
+      statCampaigns: document.getElementById('statCampaigns'),
+      statSent: document.getElementById('statSent'),
+      statFailed: document.getElementById('statFailed'),
+      statQueued: document.getElementById('statQueued'),
+    };
+
+    function parseRecipients() {
+      const raw = els.recipientsInput.value;
+      const matches = raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+      return [...new Set(matches.map((e) => e.toLowerCase()))];
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderPreview() {
+      const brandName = els.brandNameInput.value.trim() || 'Levi Crypto';
+      const logoUrl = els.logoUrlInput.value.trim();
+      const bannerUrl = els.bannerUrlInput.value.trim();
+      const greeting = els.greetingInput.value.trim();
+      const intro = els.introInput.value.trim();
+      const rawMessage = els.messageInput.value.trim();
+      const closing = els.closingInput.value.trim();
+      const footerLogoUrl = els.footerLogoUrlInput.value.trim();
+      const footerText = els.footerTextInput.value.trim();
+
+      if (logoUrl) els.headerLogo.src = logoUrl;
+      els.headerTitle.textContent = `${brandName} • Mail Command`;
+
+      const bodyHtml = rawMessage
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => `<p style="margin:0 0 16px;font-size:15px;color:#1f2937;">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+        .join('\n    ');
+
+      els.previewContainer.innerHTML = `<div style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;color:#1f2937;line-height:1.6;">
+  <div style="text-align:center;padding:0;background-color:#0b0b0b;background-image:url('${escapeHtml(bannerUrl)}');background-size:cover;background-position:center center;background-repeat:no-repeat;">
+    <div style="background-color:rgba(11,11,11,0.55);padding:32px 20px 24px;">
+      ${logoUrl ? `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(brandName)}" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid #22c55e;display:block;margin:0 auto 10px;">` : ''}
+      <div style="font-size:18px;font-weight:bold;color:#ffffff;letter-spacing:0.5px;">${escapeHtml(brandName)}</div>
+    </div>
+  </div>
+  <div style="padding:28px 28px 24px;text-align:center;">
+    ${greeting ? `<p style="margin:0 0 16px;font-size:15px;color:#1f2937;">${escapeHtml(greeting)}</p>` : ''}
+    ${intro ? `<p style="margin:0 0 16px;font-size:15px;color:#1f2937;">${escapeHtml(intro).replace(/\n/g, '<br>')}</p>` : ''}
+    ${bodyHtml}
+    ${closing ? `<p style="margin:0;font-size:15px;color:#1f2937;">${escapeHtml(closing).replace(/\n/g, '<br>')}</p>` : ''}
+  </div>
+  <div style="text-align:center;padding:18px 20px 24px;background-color:#f9fafb;border-top:1px solid #e5e7eb;">
+    ${footerLogoUrl ? `<img src="${escapeHtml(footerLogoUrl)}" alt="Footer Logo" style="width:110px;height:auto;display:block;margin:0 auto 8px;">` : ''}
+    <p style="margin:0;font-size:12px;color:#6b7280;">${escapeHtml(footerText)}</p>
+  </div>
+</div>`;
+
+      els.statQueued.textContent = parseRecipients().length;
+    }
+
+    function showToast(msg, ok = true) {
+      els.toast.textContent = msg;
+      els.toast.className = `toast show ${ok ? 'ok' : 'err'}`;
+    }
+
+    async function loadConfigAndHistory() {
+      try {
+        const cfg = await fetch('/api/config').then((r) => r.json());
+        els.fromInput.value = cfg.defaultFrom;
+        els.replyToInput.value = cfg.defaultReplyTo;
+
+        if (cfg.apiKeyConfigured) {
+          els.apiStatus.textContent = 'Resend Connected';
+          els.apiStatus.classList.remove('warn');
+        } else {
+          els.apiStatus.textContent = 'Add RESEND_API_KEY in .env';
+          els.apiStatus.classList.add('warn');
+        }
+        renderPreview();
+        await refreshHistory();
+      } catch (e) {
+        els.apiStatus.textContent = 'Server Offline';
+        els.apiStatus.classList.add('warn');
+        renderPreview();
+      }
+    }
+
+    async function refreshHistory() {
+      const history = await fetch('/api/history').then((r) => r.json());
+      const totalSent = history.reduce((acc, h) => acc + h.sent, 0);
+      const totalFailed = history.reduce((acc, h) => acc + h.failed, 0);
+
+      els.statCampaigns.textContent = history.length;
+      els.statSent.textContent = totalSent;
+      els.statFailed.textContent = totalFailed;
+
+      if (history.length === 0) return;
+
+      els.historyBody.innerHTML = history
+        .map(
+          (item) => `<tr>
+            <td>${escapeHtml(item.subject)}</td>
+            <td>${item.total}</td>
+            <td style="color:var(--green);font-weight:600;">${item.sent}</td>
+            <td style="color:${item.failed ? 'var(--danger)' : 'var(--muted)'};">${item.failed}</td>
+            <td><span class="badge ${item.failed === 0 ? 'ok' : 'err'}">${item.failed === 0 ? 'Delivered' : 'Partial / Error'}</span></td>
+          </tr>`
+        )
+        .join('');
+    }
+
+    els.csvUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const current = els.recipientsInput.value.trim();
+        els.recipientsInput.value = (current ? current + '\n' : '') + reader.result;
+        renderPreview();
+      };
+      reader.readAsText(file);
+    });
+
+    [
+      'brandNameInput',
+      'logoUrlInput',
+      'bannerUrlInput',
+      'greetingInput',
+      'introInput',
+      'messageInput',
+      'closingInput',
+      'footerLogoUrlInput',
+      'footerTextInput',
+      'recipientsInput',
+    ].forEach((id) => {
+      els[id].addEventListener('input', renderPreview);
+      els[id].addEventListener('change', renderPreview);
+    });
+
+    els.sendBtn.addEventListener('click', async () => {
+      const recipients = parseRecipients();
+      if (recipients.length === 0) {
+        return showToast('Add at least one valid email address before sending.', false);
+      }
+
+      els.sendBtn.disabled = true;
+      els.sendBtn.textContent = `Sending to ${recipients.length} recipient(s)...`;
+
+      try {
+        const res = await fetch('/api/send-bulk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            from: els.fromInput.value.trim(),
+            replyTo: els.replyToInput.value.trim(),
+            subject: els.subjectInput.value.trim(),
+            brandName: els.brandNameInput.value.trim(),
+            logoUrl: els.logoUrlInput.value.trim(),
+            bannerUrl: els.bannerUrlInput.value.trim(),
+            greeting: els.greetingInput.value.trim(),
+            intro: els.introInput.value.trim(),
+            message: els.messageInput.value.trim(),
+            closing: els.closingInput.value.trim(),
+            footerLogoUrl: els.footerLogoUrlInput.value.trim(),
+            footerText: els.footerTextInput.value.trim(),
+            recipients,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to send');
+
+        showToast(`Broadcast complete: ${data.sent} sent, ${data.failed} failed.`, data.failed === 0);
+        await refreshHistory();
+      } catch (err) {
+        showToast(err.message, false);
+      } finally {
+        els.sendBtn.disabled = false;
+        els.sendBtn.textContent = 'Send Bulk Email';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login.html';
+    });
+
+    loadConfigAndHistory();
+  </script>
+</body>
+</html>
